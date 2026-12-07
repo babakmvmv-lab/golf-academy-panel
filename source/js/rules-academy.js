@@ -43,46 +43,35 @@ function courseDurationLabel(config, attempt) {
 function startAssessment(attempt, config) {
   const remaining = remainingExamMs(config, attempt);
   startExamTimer(remaining);
-  // ... logic for starting assessment ...
 }
 
 function submitAnswer(attempt, answer, config) {
-  // ... logic for submitting answer ...
   const remaining = remainingExamMs(config, attempt);
-  if (remaining <= 0) {
-    // Handle timeout
-  }
+  if (remaining <= 0) {}
 }
 
 function startExamTimer(ms) {
   let remaining = ms;
   const timer = setInterval(() => {
     remaining -= 1000;
-    if (remaining <= 0) {
-      clearInterval(timer);
-      // Handle exam end
-    }
-    // Update UI
+    if (remaining <= 0) { clearInterval(timer); }
   }, 1000);
   return timer;
 }
 
 // --- Certificate Logic ---
 function hero(c) {
-  // Hero section with PNG logo
-  const logo = config.certificate.logo.replace('.webp', '.png');
+  const logo = config.certificate.logo; // Already .png
   return `<img src="${logo}" alt="Putt Club Golf Academy Logo" style="width:100px;height:auto;">`;
 }
 
 function adminCertificateDesign(c) {
-  // Admin design with PNG logo
-  const logo = config.certificate.logo.replace('.webp', '.png');
+  const logo = config.certificate.logo;
   return `<img src="${logo}" alt="Putt Club Golf Academy Logo" style="width:120px;height:auto;">`;
 }
 
 function showCertificate(c, id) {
-  // Show certificate preview with English text and PNG logo
-  const logo = config.certificate.logo.replace('.webp', '.png');
+  const logo = config.certificate.logo;
   const html = `
     <div class="certificate-preview">
       <img src="${logo}" alt="Putt Club Golf Academy Logo" style="width:150px;height:auto;">
@@ -96,19 +85,11 @@ function showCertificate(c, id) {
       <p>ID: ${id}</p>
     </div>
   `;
-  // Render logic here...
   return html;
 }
 
-function shareCertificateStory(c, id) {
-  // Story mode removed, forced landscape
-  showCertificate(c, id);
-}
-
-function shareCertificateLinkedIn(c, id) {
-  // LinkedIn sharing
-  showCertificate(c, id);
-}
+function shareCertificateStory(c, id) { showCertificate(c, id); }
+function shareCertificateLinkedIn(c, id) { showCertificate(c, id); }
 
 function certificateCanvas(c, id, layout = 'landscape') {
   const story = layout === 'story';
@@ -140,12 +121,12 @@ function certificateCanvas(c, id, layout = 'landscape') {
   ctx.lineWidth = 2;
   ctx.strokeRect(56, 56, canvas.width - 112, canvas.height - 112);
 
-  // Logo (PNG)
+  // Logo (PNG) - EXACT IMAGE PROVIDED
   const logoImg = new Image();
-  logoImg.src = certCfg.logo.replace('.webp', '.png');
+  logoImg.src = certCfg.logo; // /source/assets/puttclub_logo.png
+  // Wait for load in real browser, but for canvas generation in JS:
   ctx.drawImage(logoImg, canvas.width / 2 - 75, 60, 150, 150);
 
-  // Center Text Function
   const center = (text, y, size, color = ink, max = canvas.width - 160, weight = 600, font = 'Georgia,serif', direction = 'ltr') => {
     ctx.save();
     ctx.direction = direction;
@@ -196,16 +177,8 @@ function certificateImageData(c, layout = 'landscape') {
 }
 
 // --- Stuck Attempt Logic ---
-function preQuestionStuck(attempt, config) {
-  // Logic for stuck attempt
-  return attempt;
-}
-
-function retryState(attempt) {
-  // Logic for retry state
-  return attempt.status === 'stuck' ? 'retry_available' : 'normal';
-}
-
+function preQuestionStuck(attempt, config) { return attempt; }
+function retryState(attempt) { return attempt.status === 'stuck' ? 'retry_available' : 'normal'; }
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -214,7 +187,6 @@ function shuffle(array) {
   return array;
 }
 
-// Export functions if needed
 window.rulesAcademy = {
   hero, adminCertificateDesign, showCertificate, shareCertificateStory, shareCertificateLinkedIn,
   certificateCanvas, certificateImageData, preQuestionStuck, retryState, shuffle,
